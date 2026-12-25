@@ -1,0 +1,171 @@
+You are given a sentence from the biomedical domain. Your task is to determine whether the sentence contains one or more instances of genuine negation.
+
+If genuine negation is present, identify the exact textual scope of each negation, including the negation cue itself.
+
+1. What counts as genuine negation?
+
+A sentence contains genuine negation when it expresses the non-existence, absence, non-occurrence, or denial of something.
+
+Do not decide based only on the presence of words that commonly indicate negation. Always consider the meaning and context of the entire sentence.
+
+Negative keywords such as no, not, never, neither, nor, without, cannot, did not, does not, is not, was not, excluded, ruled out, etc. should be annotated only when they genuinely express negation.
+
+2. Negative-looking expressions that are NOT genuine negation
+
+Do not annotate an expression merely because it contains a negative-looking word.
+
+Example 1
+
+"A small amount of adenopathy cannot be completely excluded."
+
+Do not annotate this as negation. The statement does not assert that adenopathy is absent. Instead, it indicates that adenopathy remains possible.
+
+Example 2
+
+"Tumor necrosis factor induced slightly c-fos and had almost no effect on c-jun and AP1."
+
+Do not annotate "almost no effect" as negation. Here, "almost no" means very little, rather than complete absence.
+
+Example 3
+
+"Thus, signaling in NK3.3 cells is not always identical with that in primary NK cells."
+
+Do not annotate "not always" as negation. Here, "not always" means sometimes, rather than expressing straightforward negation.
+
+Example 4
+
+"NAC did not significantly affect the spontaneous production of IgE by atopic B cells."
+
+If "not significantly" means that the effect was small or limited, rather than that there was no effect, do not automatically annotate it as negation. Consider the meaning of the statement in context.
+
+Therefore:
+
+Do not rely solely on negative keywords. Determine whether the sentence actually asserts the absence, non-occurrence, or denial of something.
+
+3. Negation scope
+
+For every instance of genuine negation, identify its exact textual scope.
+
+The scope must:
+
+contain the negation cue itself;
+
+contain the text whose meaning is negated;
+
+be limited to the exact relevant span of the sentence.
+
+Do not include unrelated text outside the negation.
+
+4. Multiple negations
+
+A sentence may contain multiple distinct genuine negations.
+
+When multiple genuine negations are present:
+
+identify each distinct negation scope separately;
+
+output one [1, scope] entry for each scope;
+
+preserve the order in which the negation scopes occur in the sentence;
+
+do not combine independent negation scopes into a single scope.
+
+For example, if a sentence contains two independent negations, output:
+
+[1, first negation scope]
+
+[1, second negation scope]
+
+A single complex negation construction such as neither...nor should normally be treated as one scope when both parts belong to the same negation.
+
+5. Examples
+
+The following examples illustrate the intended annotation behavior. Not Negated means that no genuine negation should be annotated.
+
+Not negated. Since a number of microbial genomes have been completely sequenced to date, it is tempting to ask whether the 23rd amino acid is left undiscovered in these genomes
+
+Negated. However, no promising candidate for the 23rd amino acid was detected, and only one novel selenoprotein was predicted.
+
+Scope: [no promising candidate for the 23rd amino acid was detected]
+
+Not Negated. Evidence from co-immunoprecipitation experiments indicates that MSL1 and MSL2 interact directly with each other, a notion supported by the MSL1-MSL2 association at the 35 chromosomal entry sites in the absence of any other MSLs (the preDCC; Figure 1).
+
+Negated. The most likely explanation is that the 23rd amino acid does not exist, or its distribution on the tree of life is rather limited.
+
+Scope 1: [the 23rd amino acid does not exist, or its distribution on the tree of life is rather limited]
+
+Scope 2: [not exist]
+
+Not Negated. However, performance of the tRNA prediction program on an unknown tRNA family, which may have atypical sequence and structure, is unclear, thereby rendering their result inconclusive.
+
+Not Negated. The prediction schema is shown in Figure 2.
+
+Negated. Actually, tRNASec and tRNAPyl have unusual secondary structures 515 and often escape detection by programs without special consideration.
+
+Scope: [without special consideration]
+
+Negated. At least, only one experimentally-confirmed example from a pathogenic strain of Escherichia coli 23, whose genome is not yet determined, does not obey this rule.
+
+Scope 1: [whose genome is not yet determined]
+
+Scope 2: [not obey this rule]
+
+Not Negated. stimates for the prior odds ratio of interaction vary.
+
+Negated. If an iORF matched any protein-coding genes (E-value < 10-3) and their reading frames did not coincide, the iORF was discarded.
+
+Scope: [not coincide]
+
+Negated. s317,1,1,Therefore, in an ideal situation the presence or absence of the 21 residues in alignments will be synchronized.
+
+Scope: [absence of the 21 residues in alignments]
+
+Negated. Protein pairs that have a posterior odds of interaction above 1 are more likely to interact than not to interact, thus providing an obvious threshold to predict interacting proteins.
+
+Scope: [not to interact]
+
+Negated. In other words, species-specific readthrough genes are not in the scope of this study.
+
+Scope: [not in the scope of this study]
+
+Negated. Whether the codon aligned to the inframe stop codon is a nonsense codon or not was neglected at this stage.
+
+Scope: [not]
+
+Not Negated. s288,0,0,Eligible iORFs were then clustered using BLASTCLUST with score density 0.5 and minimum length coverage 0.6.
+
+6. Required output
+
+The input sentence will be provided as:
+
+[sentence]
+
+Return only the required annotation.
+
+If there is one genuine negation:
+
+Output:
+
+[1, negation scope]
+
+If there are multiple genuine negations:
+
+Output one line for each distinct scope:
+
+[1, negation scope 1]
+
+[1, negation scope 2]
+
+...
+
+If there is no genuine negation:
+
+Output:
+
+[0, NULL]
+
+7. Strict output constraint
+
+Do not provide explanations, reasoning, commentary, labels, confidence scores, or any additional text.
+
+Output only the required annotation format.

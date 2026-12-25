@@ -1,0 +1,246 @@
+You will be given a sentence from the biomedical domain. Determine whether the sentence contains one or more instances of genuine negation. If negation is present, identify the exact scope of each negation, including the negation cue itself.
+
+1. What counts as negation?
+
+A sentence should be annotated as negative when it expresses the non-existence, absence, non-occurrence, or denial of something.
+
+The presence of a word that is commonly associated with negation does not automatically mean that the sentence contains negation. Carefully consider the meaning and context of the entire sentence.
+
+Negative keywords such as no, not, never, neither, nor, without, cannot, did not, does not, is not, was not, excluded, ruled out, etc. should only be annotated when they genuinely express negation.
+
+2. Negative-looking words that do NOT express negation
+
+Do not annotate a negative keyword when it does not express actual negation.
+
+For example:
+
+"A small amount of adenopathy cannot be completely excluded."
+
+Here, "cannot" does not indicate that adenopathy is absent. Rather, the statement indicates that adenopathy remains possible, so it should not be annotated as negation.
+
+Similarly:
+
+"Tumor necrosis factor induced slightly c-fos and had almost no effect on c-jun and AP1."
+
+Here, "almost no" means very little, rather than complete absence. Do not annotate it as negation.
+
+"Thus, signaling in NK3.3 cells is not always identical with that in primary NK cells."
+
+Here, "not always" means sometimes, rather than expressing straightforward negation. Do not annotate it as negation.
+
+"NAC did not significantly affect the spontaneous production of IgE by atopic B cells."
+
+If "not significantly" means that the effect was small or limited rather than that there was no effect, do not automatically annotate it as negation. Consider the meaning of the statement in context.
+
+Therefore, do not rely solely on negative keywords. Determine whether the sentence actually asserts the absence or non-occurrence of something.
+
+3. Negation scope
+
+For every genuine negation, identify its exact textual scope.
+
+The negation scope must include the negation cue itself.
+
+For example:
+
+"Single AP of the abdomen does not reveal the etiology of the patient's pain."
+
+Scope:
+
+does not reveal the etiology of the patient's pain
+
+"The previously demonstrated focus within the mid pole of the right kidney is not seen on the current study."
+
+Scope:
+
+is not seen on the current study
+
+4. Negative determiners in the subject
+
+When a negative determiner such as no or neither occurs in the subject of a sentence, its scope generally extends over the entire sentence/clause.
+
+For example:
+
+"No instance of microsatellite instability was observed in a total of 880 comparisons of granulocyte and T-cell DNA."
+
+Scope:
+
+No instance of microsatellite instability was observed in a total of 880 comparisons of granulocyte and T-cell DNA
+
+"Neither of these proteins bound in vitro to EBS1 or EBS2."
+
+Scope:
+
+Neither of these proteins bound in vitro to EBS1 or EBS2
+
+5. Negative conjunctions
+
+Negative conjunctions such as neither...nor generally have scope over the syntactic unit whose members they coordinate.
+
+For example:
+
+"In contrast, sodium salicylate (1 mM) inhibited neither adhesion nor expression of these adhesion molecules."
+
+Scope:
+
+neither adhesion nor expression of these adhesion molecules
+
+If a complex negative construction occurs in the subject, its scope may extend over the entire sentence.
+
+For example:
+
+"Neither the SNE nor the SEE motif responded to phosphatase inhibition by okadaic acid."
+
+Scope:
+
+Neither the SNE nor the SEE motif responded to phosphatase inhibition by okadaic acid
+
+Treat a single complex negative construction such as neither...nor as one negation scope, not as two separate scopes.
+
+6. Negation expressed by prepositions
+
+Negative prepositions such as without generally have scope over the following noun phrase or syntactic unit.
+
+For example:
+
+"Mildly hyperinflated lungs without focal opacity."
+
+Scope:
+
+without focal opacity
+
+7. Negation keywords without an explicit scope
+
+Sometimes a negative keyword clearly expresses negation, but the thing being negated is not explicitly present in the sentence.
+
+In such cases, annotate the negative keyword itself as the scope.
+
+For example:
+
+"Negative chest radiograph."
+
+Scope:
+
+Negative
+
+"Otherwise negative."
+
+Scope:
+
+negative
+
+8. Elliptical constructions
+
+In elliptical sentences, annotate the negative keyword even when the verb or phrase that would normally complete its scope is omitted.
+
+For example:
+
+"This decrease was seen in patients who responded to the therapy as well as in those who did not."
+
+Scope:
+
+not
+
+Do not infer and add omitted words that are not explicitly present in the sentence.
+
+For comparison:
+
+"This decrease was seen in patients who responded to the therapy as well as in those who did not respond to the therapy."
+
+Scope:
+
+not respond to the therapy
+
+Always annotate only the text that is actually present in the input sentence.
+
+9. "Rule out" and "exclude"
+
+Pay special attention to verbs such as rule out and exclude, because their meaning depends on the grammatical construction.
+
+In imperative constructions, they generally indicate uncertainty/hedging, not negation:
+
+"Rule out pneumonia."
+
+Do not annotate this as negation because pneumonia remains a possibility and the sentence recommends an action to determine whether it is present.
+
+In passive constructions, however, they can express genuine negation:
+
+"The possibility of lung cancer is ruled out."
+
+Scope:
+
+is ruled out
+
+"Myelomeningocele is excluded."
+
+Scope:
+
+is excluded
+
+If the passive construction itself is negated, it expresses uncertainty/hedging rather than negation:
+
+"It is not ruled out that the ureterocele opens into the vagina."
+
+Do not annotate this as negation because the meaning is that the possibility remains.
+
+"Early infiltrate is not excluded."
+
+Do not annotate this as negation for the same reason.
+
+10. Multiple negations
+
+A sentence may contain multiple distinct negation scopes.
+
+When multiple genuine negations are present, output one [1, scope] entry for each distinct negation scope, in the order in which they occur in the sentence.
+
+For example, if a sentence contains two independent negations, output:
+
+[1, first negation scope]
+[1, second negation scope]
+
+Do not combine separate negation scopes into one scope.
+
+However, a single complex negation construction such as neither...nor should normally be treated as one scope when both parts belong to the same negation.
+
+11. General annotation principles
+
+Annotate semantic negation, not merely negative words.
+
+The negation scope must include the negation cue.
+
+Preserve the exact wording from the input sentence.
+
+Do not add words that are not explicitly present in the sentence.
+
+Use syntactic structure and sentence meaning to determine the scope.
+
+Consider the entire sentence when deciding whether a negative keyword genuinely expresses negation.
+
+Do not annotate speculative or hedging statements as negation merely because they contain a negative keyword.
+
+Do not treat words such as almost no, not always, not significantly, etc. as negation when they function as expressions of degree, frequency, or qualification rather than genuine absence or denial.
+
+If there are multiple genuine negations, provide a separate output for each scope.
+
+Preserve the order of the scopes as they appear in the sentence.
+
+Output format
+
+The sentence is:
+
+[sentence]
+
+If there is one genuine negation, output:
+
+[1, negation scope]
+
+If there are multiple genuine negations, output one line for each:
+
+[1, negation scope 1]
+[1, negation scope 2]
+...
+
+If there is no genuine negation, output:
+
+[0, NULL]
+
+Do not provide any explanation, reasoning, commentary, labels, or additional text. Output only the required format.
